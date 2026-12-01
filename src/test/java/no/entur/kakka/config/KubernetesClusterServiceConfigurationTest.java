@@ -61,7 +61,7 @@ class KubernetesClusterServiceConfigurationTest {
                     assertThat(context).hasSingleBean(CamelClusterService.class);
                     assertThat(context.getBean(CamelClusterService.class))
                             .isInstanceOfSatisfying(KubernetesClusterService.class, service -> {
-                                assertThat(service.getConfigMapName()).isEqualTo("kakka-leaders");
+                                assertThat(service.getKubernetesResourceName()).isEqualTo("kakka-leaders");
                                 assertThat(service.getClusterLabels()).containsEntry("app", "kakka");
                             });
                 });

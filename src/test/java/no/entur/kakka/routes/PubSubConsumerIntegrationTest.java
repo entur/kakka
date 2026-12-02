@@ -20,6 +20,7 @@ import no.entur.kakka.Constants;
 import no.entur.kakka.KakkaRouteBuilderIntegrationTestBase;
 import no.entur.kakka.TestApp;
 import no.entur.kakka.task.routes.control.Task;
+import com.google.pubsub.v1.PubsubMessage;
 import org.apache.camel.EndpointInject;
 import org.apache.camel.Produce;
 import org.apache.camel.ProducerTemplate;
@@ -28,8 +29,11 @@ import org.apache.camel.component.mock.MockEndpoint;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * Messages consumed from Pub/Sub through the emulator, on both a plain and a singleton (camel-master) consumer.
@@ -40,6 +44,8 @@ class PubSubConsumerIntegrationTest extends KakkaRouteBuilderIntegrationTestBase
     private static final long RESULT_WAIT_MILLIS = 60_000;
 
     // Auto-created with the same name for topic and subscription
+    private static final String TASK_SUBSCRIPTION = "ror.kakka.inbound.subscription.geocoder";
+
     private static final String KINGU_EXPORT_TOPIC = "ror.kakka.inbound.subscription.kingu.netex.export";
 
     @Produce("direct:taskStart")
@@ -61,6 +67,23 @@ class PubSubConsumerIntegrationTest extends KakkaRouteBuilderIntegrationTestBase
         taskStart.sendBody(task);
 
         taskDestination.assertIsSatisfied();
+    }
+
+    @Test
+    void taskIsPublishedWithoutOversizedOrAuthorizationHeaders() throws Exception {
+        AdviceWith.adviceWith(context, "task-main-route", a -> a.getOriginalRoute().autoStartup(false));
+        context.start();
+
+        // Pub/Sub rejects attribute values over 1024 bytes
+        taskStart.sendBodyAndHeaders(new Task(Task.Phase.DOWNLOAD_SOURCE_DATA, "mock:taskDestination"),
+                Map.of("Cookie", "x".repeat(2000), "Authorization", "Bearer token", "RutebankenFileName", "file.zip"));
+
+        List<PubsubMessage> messages = pubSubTemplate.pullAndConvert(TASK_SUBSCRIPTION, 1, true, String.class)
+                .stream().map(m -> m.getPubsubMessage()).toList();
+        assertThat(messages).hasSize(1);
+        assertThat(messages.getFirst().getAttributesMap())
+                .containsEntry("RutebankenFileName", "file.zip")
+                .doesNotContainKeys("Cookie", "Authorization");
     }
 
     @Test

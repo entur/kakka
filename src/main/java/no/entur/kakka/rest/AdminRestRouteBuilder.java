@@ -170,12 +170,10 @@ public class AdminRestRouteBuilder extends BaseRouteBuilder {
                 .routeId("admin-route-authorize-delete");
 
         from("direct:authorizeAdminRequest")
-                .doTry()
                 .process(e -> kakkaAuthorizationService.verifyRouteDataAdministratorPrivileges())
                 .routeId("admin-authorize-admin-request");
 
         from("direct:authorizeEditRequest")
-                .doTry()
                 .process(e -> kakkaAuthorizationService.verifyOrganisationAdministratorPrivileges())
                 .routeId("admin-authorize-edit-request");
 

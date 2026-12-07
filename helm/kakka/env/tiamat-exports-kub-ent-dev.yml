@@ -2,116 +2,152 @@ tiamat:
     export-jobs:
       -
         name: Full
-        tariffZoneExportMode: ALL
-        fareZoneExportMode: ALL
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         topographicPlaceExportMode: ALL
         groupOfStopPlacesExportMode: ALL
         stopPlaceSearch:
           versionValidity: ALL
       -
         name: CurrentAndFuture
-        tariffZoneExportMode: ALL
-        fareZoneExportMode: ALL
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         groupOfStopPlacesExportMode: ALL
         stopPlaceSearch:
           versionValidity: CURRENT_FUTURE
       -
         name: Current
-        tariffZoneExportMode: ALL
-        fareZoneExportMode: ALL
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         groupOfStopPlacesExportMode: ALL
         stopPlaceSearch:
           versionValidity: CURRENT
 
       - name: Current-MultiSurface
-        tariffZoneExportMode: ALL
-        fareZoneExportMode: ALL
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         groupOfStopPlacesExportMode: ALL
         exportMultiSurface: true
         stopPlaceSearch:
           versionValidity: CURRENT
       -
         name: RailStations
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
+        groupOfStopPlacesExportMode: ALL
         stopPlaceSearch:
           versionValidity: CURRENT
           stopTypeEnumerations: RAIL_STATION
       -
         name: Airports
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
+        groupOfStopPlacesExportMode: ALL
         stopPlaceSearch:
           versionValidity: CURRENT
           stopTypeEnumerations: AIRPORT
       -
         name: 03_Oslo
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         countyReferences: KVE:TopographicPlace:03
         stopPlaceSearch:
           versionValidity: CURRENT
       -
         name: 11_Rogaland
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         countyReferences: KVE:TopographicPlace:11
         stopPlaceSearch:
           versionValidity: CURRENT
       -
         name: 15_More og Romsdal
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         countyReferences: KVE:TopographicPlace:15
         stopPlaceSearch:
           versionValidity: CURRENT
       -
         name: 18_Nordland
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         countyReferences: KVE:TopographicPlace:18
         stopPlaceSearch:
           versionValidity: CURRENT
       -
         name: 31_Ostfold
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         countyReferences: KVE:TopographicPlace:31
         stopPlaceSearch:
           versionValidity: CURRENT
 
       - name: 32_Akershus
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         countyReferences: KVE:TopographicPlace:32
         stopPlaceSearch:
           versionValidity: CURRENT
 
       - name: 33_Buskerud
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         countyReferences: KVE:TopographicPlace:33
         stopPlaceSearch:
           versionValidity: CURRENT
       -
         name: 34_Innlandet
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         countyReferences: KVE:TopographicPlace:34
         stopPlaceSearch:
           versionValidity: CURRENT
       -
         name: 39_Vestfold
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         countyReferences: KVE:TopographicPlace:39
         stopPlaceSearch:
           versionValidity: CURRENT
 
       - name: 40_Telemark
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         countyReferences: KVE:TopographicPlace:40
         stopPlaceSearch:
           versionValidity: CURRENT
       -
         name: 42_Agder
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         countyReferences: KVE:TopographicPlace:42
         stopPlaceSearch:
           versionValidity: CURRENT
       -
         name: 46_Vestland
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         countyReferences: KVE:TopographicPlace:46
         stopPlaceSearch:
           versionValidity: CURRENT
       -
         name: 50_Trondelag
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         countyReferences: KVE:TopographicPlace:50
         stopPlaceSearch:
           versionValidity: CURRENT
       -
         name: 55_Troms
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         countyReferences: KVE:TopographicPlace:55
         stopPlaceSearch:
           versionValidity: CURRENT
 
       - name: 56_Finnmark
+        tariffZoneExportMode: NONE
+        fareZoneExportMode: NONE
         countyReferences: KVE:TopographicPlace:56
         stopPlaceSearch:
           versionValidity: CURRENT

@@ -29,7 +29,7 @@
         <jskdata.version>1.0.20</jskdata.version>
 
         <netex-java-model.version>2.0.16.3</netex-java-model.version>
-        <entur.helpers.version>7.4.0</entur.helpers.version>
+        <entur.helpers.version>7.5.0</entur.helpers.version>
         <guava.version>33.8.0-jre</guava.version>
 
         <entur.google.pubsub.emulator.download.skip>true</entur.google.pubsub.emulator.download.skip>
@@ -42,7 +42,7 @@
         <sosi-reader-impl.version>1.26</sosi-reader-impl.version>
         <argLine/>
         <spring-webmvc.version>5.3.28</spring-webmvc.version>
-        <netty.version>4.2.21.Final</netty.version>
+        <netty.version>4.2.22.Final</netty.version>
     </properties>
 
     <repositories>
